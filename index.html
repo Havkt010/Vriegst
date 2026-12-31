@@ -14,6 +14,55 @@
 .office-row strong{font-size:12px}.office-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
 .election-track{height:9px;background:#182a38;border-radius:20px;overflow:hidden;margin:9px 0 5px}.election-track span{display:block;height:100%;background:linear-gradient(90deg,#39b6c6,#8daaff);border-radius:20px}
 @media(max-width:480px){.politics-tabs{display:grid;grid-template-columns:repeat(3,1fr)}.politics-tab{padding:10px 5px;font-size:9px}.party-row{grid-template-columns:minmax(100px,1fr) minmax(55px,1fr) 42px;gap:8px}}.tile{padding:16px;border:1px solid var(--line);background:#0d1824;border-radius:7px}.tile h3{margin:0 0 7px;font-size:12px;letter-spacing:.08em}.tile p{margin:0;color:var(--muted);font-size:11px}.tile .big{font-size:22px;color:var(--cyan);margin:9px 0}.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:var(--muted);font-size:9px;letter-spacing:.12em;font-weight:500;padding:10px;border-bottom:1px solid var(--line)}.table td{padding:12px 10px;border-bottom:1px solid #182737}.hidden{display:none}.notice{border:1px solid #264457;background:#0c1c2a;padding:11px 13px;border-radius:6px;color:#a9bdcd;font-size:11px;margin-top:14px}.mobilehead{display:none}@media(max-width:850px){.shell{grid-template-columns:1fr}.side{position:sticky;top:0;z-index:5;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{font-size:18px}.tag,.sidefoot{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav b{display:none}.top{height:54px;padding:0 16px}.content{padding:18px 14px}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.sectiongrid{grid-template-columns:repeat(2,1fr)}.map{height:280px}}@media(max-width:480px){.sectiongrid{grid-template-columns:1fr}.pagehead{align-items:start;gap:10px;flex-direction:column}.pagehead h1{font-size:22px}.top .eyebrow{display:none}.profile{gap:10px}}
+
+/* VRIEGST red-neon visual system */
+:root{
+ --bg:#050407;--panel:#10090d;--panel2:#180b11;--line:#4b1825;
+ --cyan:#ff294f;--blue:#ff647d;--green:#ff4965;--muted:#a77a84;
+ --text:#fff0f3;--amber:#ff8da0;
+}
+body{background:radial-gradient(ellipse at 50% -22%,#35101b 0,transparent 48%),var(--bg)}
+.brand,.brand i{
+ color:transparent!important;
+ -webkit-text-fill-color:transparent;
+ -webkit-text-stroke:1.15px #ff3158;
+ text-shadow:0 0 4px #ff3158,0 0 9px #ff1748,0 0 19px #d90037;
+}
+.brand{filter:drop-shadow(0 0 4px #ff1748)}
+.brand i{-webkit-text-stroke-color:#ff3158}
+.side{background:linear-gradient(180deg,#10070c,#070407 78%);border-right-color:#501522}
+.nav button{color:#c9a5ad}
+.nav button.active,.nav button:hover{background:#260b14;border-color:#a21c3a;color:#fff1f4;box-shadow:inset 0 0 14px #ff17481a,0 0 10px #ff17481c}
+.nav b{color:#ff4968}
+.top{background:#10070bd9;border-bottom-color:#521a28}
+.avatar{border-color:#a32a46;color:#ff6b83;background:#210b13;box-shadow:0 0 10px #ff17482a}
+.status,.positive,.gold{color:#ff647d}
+.btn{border-color:#b32145;background:#260b14;color:#ff7890;box-shadow:0 0 9px #ff174821}
+.btn:hover{background:#3b0d1b;box-shadow:0 0 14px #ff17484d}
+.btn.ghost{border-color:#672033;background:#10080d;color:#f2c0ca}
+.panel,.stat{background:linear-gradient(145deg,#180d13,#0c070b);border-color:#4b1825;box-shadow:inset 0 0 18px #ff17480a}
+.tile{background:linear-gradient(145deg,#1b0b12,#10070c);border-color:#542033}
+.map{background:radial-gradient(ellipse at center,#260e17,#080509 72%);border-color:#652037}
+.gridlines{stroke:#6d1b31;opacity:.48}
+.land{fill:#481322;stroke:#ff4968;stroke-opacity:.82}
+.land.alt{fill:#351329;stroke:#ff7890}
+.land.warm{fill:#40101c;stroke:#ff9aaa}
+.mapregion{fill:#ffd2da}
+.capital{fill:#ff91a5;stroke:#fff0f3}
+.badge{border-color:#8c2440;color:#ff7d94;background:#1c0910}
+.notice{background:#1a0a11;border-color:#682037;color:#e7b7c1}
+.table th{color:#c08b97;border-color:#562034}
+.table td,.item,.office-row,.party-row{border-color:#34121e}
+.party-bar{background:#30111c}
+.party-bar span,.election-track span{background:linear-gradient(90deg,#c50e3b,#ff5b79)}
+.election-track{background:#35111e}
+.dot{box-shadow:0 0 7px currentColor}
+.news{border-left-color:#ff3c60}
+.news time{color:#b87887}
+.sectiongrid .tile .big{color:#ff607b}
+input,textarea{accent-color:#ff3158}
+::selection{background:#ff3158;color:#fff}
+@media(max-width:850px){.side{background:#0d070b}}
 </style></head><body><div class="shell"><aside class="side"><div class="brand">VRIEG<i>ST</i></div><div class="tag">GLOBAL STRATEGY NETWORK</div><nav class="nav" id="nav">
 <button class="active" data-page="overview"><b>◈</b> Command</button><button data-page="map"><b>◎</b> Global Map</button><button data-page="inventory"><b>▤</b> Inventory</button><button data-page="economy"><b>◫</b> Economy</button><button data-page="politics"><b>⌘</b> Politics</button><button data-page="strategy"><b>△</b> Strategy Room</button><button data-page="market"><b>⇄</b> Market</button><button data-page="gold"><b>◇</b> Gold Exchange</button><button data-page="orgs"><b>⬡</b> Organizations</button><button data-page="news"><b>≋</b> World News</button>
 </nav><div class="sidefoot">BUILD 0.1.0 · PREVIEW<br><span style="color:#4c7184">WORLD SIMULATION ONLINE</span></div></aside><main class="main"><header class="top"><div><div class="eyebrow">WORLD SERVER / 01</div><strong id="topTitle">COMMAND OVERVIEW</strong></div><div class="profile"><span class="status">● LIVE SIMULATION</span><span class="gold">◈ 1,250</span><div class="avatar">H</div></div></header><div class="content">
