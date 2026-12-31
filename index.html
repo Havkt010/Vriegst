@@ -179,46 +179,53 @@ const nav=document.getElementById('nav'),navTooltip=document.getElementById('nav
 function applyTheme(theme){const allowed=['cyan','red','green','purple','amber'];const selected=allowed.includes(theme)?theme:'cyan';document.body.dataset.theme=selected;localStorage.setItem('vriegst-theme',selected);document.querySelectorAll('[data-theme-choice]').forEach(b=>{const active=b.dataset.themeChoice===selected;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});}document.getElementById('themeOptions').addEventListener('click',e=>{const b=e.target.closest('[data-theme-choice]');if(b)applyTheme(b.dataset.themeChoice)});applyTheme(localStorage.getItem('vriegst-theme')||'cyan');
 function applyLayout(layout){const allowed=['space','obsidian','graphite','arctic','sand'];const selected=allowed.includes(layout)?layout:'space';document.body.dataset.layout=selected;localStorage.setItem('vriegst-layout',selected);document.querySelectorAll('[data-layout-choice]').forEach(b=>{const active=b.dataset.layoutChoice===selected;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});}document.getElementById('layoutOptions').addEventListener('click',e=>{const b=e.target.closest('[data-layout-choice]');if(b)applyLayout(b.dataset.layoutChoice)});applyLayout(localStorage.getItem('vriegst-layout')||'space');
 
-function initOshkowakiMap(){
+async function initOshkowakiMap(){
  const obj=document.getElementById('worldMapObject');if(!obj)return;
- const initial={x:0,y:0,w:410,h:777};let view={...initial},svg=null,drag=null;
+ const initial={x:0,y:0,w:410,h:777};let view={...initial},svg=null,drag=null,sourceStates=[],liveStates=[],liveCapitals=[];
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const applyView=()=>{if(svg)svg.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));};
- const zoom=f=>{const nw=clamp(view.w*f,initial.w/4,initial.w),nh=clamp(view.h*f,initial.h/4,initial.h);const cx=view.x+view.w/2,cy=view.y+view.h/2;view={x:clamp(cx-nw/2,0,initial.w-nw),y:clamp(cy-nh/2,0,initial.h-nh),w:nw,h:nh};applyView();};
+ const zoom=f=>{const nw=clamp(view.w*f,initial.w/4,initial.w),nh=clamp(view.h*f,initial.h/4,initial.h),cx=view.x+view.w/2,cy=view.y+view.h/2;view={x:clamp(cx-nw/2,0,initial.w-nw),y:clamp(cy-nh/2,0,initial.h-nh),w:nw,h:nh};applyView();};
  document.getElementById('mapZoomIn')?.addEventListener('click',()=>zoom(.78));
  document.getElementById('mapZoomOut')?.addEventListener('click',()=>zoom(1.28));
  document.getElementById('mapReset')?.addEventListener('click',()=>{view={...initial};applyView();});
- const attach=()=>{
+ const legend=document.getElementById('mapLegend'),info=document.getElementById('mapSelectedInfo');
+ const select=(id,city='')=>{
+  const state=sourceStates.find(g=>g.dataset.state===id);if(!state)return;
+  [...sourceStates,...liveStates].forEach(g=>{if(g.dataset.state!==id&&g.querySelector('path')){g.querySelector('path').setAttribute('stroke','#091522');g.querySelector('path').setAttribute('stroke-width','.7');}else if(g.dataset.state===id&&g.querySelector('path')){g.querySelector('path').setAttribute('stroke','#ffffff');g.querySelector('path').setAttribute('stroke-width','2.2');}});
+  legend.querySelectorAll('button').forEach(b=>{const active=b.dataset.state===id;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  info.innerHTML='<div><span class="eyebrow">TERRITORY INSPECTOR</span><strong></strong><small></small></div><span class="badge"></span>';
+  info.querySelector('strong').textContent=state.dataset.name;
+  info.querySelector('small').textContent=city?'Capital city · '+city:'Sovereign state · Oshkowaki';
+  info.querySelector('.badge').textContent='STATE '+String(id).padStart(2,'0');
+ };
+ const buildLegend=()=>{
+  legend.innerHTML='';
+  sourceStates.forEach(g=>{
+   const btn=document.createElement('button');btn.type='button';btn.dataset.state=g.dataset.state;btn.setAttribute('aria-pressed','false');
+   const swatch=document.createElement('i');swatch.style.background=g.querySelector('path')?.getAttribute('fill')||'#64748b';
+   const label=document.createElement('span');label.textContent=g.dataset.name;btn.append(swatch,label);btn.addEventListener('click',()=>select(g.dataset.state));legend.append(btn);
+  });
+ };
+ const attachLive=()=>{
   try{
-   const doc=obj.contentDocument;if(!doc)return;svg=doc.documentElement;
-   const states=[...doc.querySelectorAll('.map-state')],capitals=[...doc.querySelectorAll('.map-capital')],legend=document.getElementById('mapLegend'),info=document.getElementById('mapSelectedInfo');
-   if(!states.length||!legend||!info)return;
-   const select=(state,city='')=>{
-    const name=state.dataset.name;
-    states.forEach(g=>{const p=g.querySelector('path');p.setAttribute('stroke',g===state?'#ffffff':'#091522');p.setAttribute('stroke-width',g===state?'2.2':'.7');});
-    legend.querySelectorAll('button').forEach(b=>{const active=b.dataset.state===state.dataset.state;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
-    info.innerHTML='<div><span class="eyebrow">TERRITORY INSPECTOR</span><strong></strong><small></small></div><span class="badge"></span>';
-    info.querySelector('strong').textContent=name;
-    info.querySelector('small').textContent=city?'Capital city · '+city:'Sovereign state · Oshkowaki';
-    info.querySelector('.badge').textContent='STATE '+String(state.dataset.state).padStart(2,'0');
-   };
-   legend.innerHTML='';
-   states.forEach(g=>{
-    const path=g.querySelector('path'),btn=document.createElement('button');btn.type='button';btn.dataset.state=g.dataset.state;btn.setAttribute('aria-pressed','false');
-    const swatch=document.createElement('i');swatch.style.background=path.getAttribute('fill');
-    const label=document.createElement('span');label.textContent=g.dataset.name;btn.append(swatch,label);btn.addEventListener('click',()=>select(g));legend.append(btn);
-    g.addEventListener('click',()=>select(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(g);}});
-   });
-   capitals.forEach(m=>{m.addEventListener('click',()=>{const state=states.find(g=>g.dataset.name===m.dataset.name);if(state)select(state,m.querySelector('title')?.textContent.split(' — ')[0]||'');});m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});});
+   const doc=obj.contentDocument;if(!doc)return;svg=doc.documentElement;liveStates=[...doc.querySelectorAll('.map-state')];liveCapitals=[...doc.querySelectorAll('.map-capital')];
+   liveStates.forEach(g=>{g.addEventListener('click',()=>select(g.dataset.state));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(g.dataset.state);}});});
+   liveCapitals.forEach(m=>{const choose=()=>{const title=m.querySelector('title')?.textContent||'',city=title.split(' — ')[0];select(m.dataset.name,city);};m.addEventListener('click',choose);m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});});
    svg.style.touchAction='none';
-   svg.addEventListener('wheel',e=>{e.preventDefault();const factor=e.deltaY<0?.86:1.16;zoom(factor);},{passive:false});
+   svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?.86:1.16);},{passive:false});
    svg.addEventListener('pointerdown',e=>{if(e.target.closest('.map-state,.map-capital'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};svg.setPointerCapture?.(e.pointerId);});
    svg.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const rect=svg.getBoundingClientRect();view.x=clamp(drag.vx-(e.clientX-drag.x)*view.w/rect.width,0,initial.w-view.w);view.y=clamp(drag.vy-(e.clientY-drag.y)*view.h/rect.height,0,initial.h-view.h);applyView();});
    const stop=e=>{if(drag&&drag.id===e.pointerId)drag=null;};svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
    applyView();
   }catch(e){console.warn('Oshkowaki atlas interaction unavailable',e);}
  };
- obj.addEventListener('load',attach,{once:true});if(obj.contentDocument?.readyState==='complete')attach();
+ try{
+  const response=await fetch('/oshkowaki-map.svg');if(!response.ok)throw new Error('Atlas request failed: '+response.status);
+  const raw=await response.text(),parsed=new DOMParser().parseFromString(raw,'image/svg+xml');
+  sourceStates=[...parsed.querySelectorAll('.map-state')];if(!sourceStates.length)throw new Error('No states found in atlas');
+  buildLegend();
+  if(obj.contentDocument?.querySelector('.map-state'))attachLive();else obj.addEventListener('load',attachLive,{once:true});
+ }catch(e){console.warn('Oshkowaki atlas data unavailable',e);legend.innerHTML='<span class="muted">Territory index unavailable.</span>';}
 }
 initOshkowakiMap();
 
