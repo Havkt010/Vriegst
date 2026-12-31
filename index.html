@@ -110,6 +110,53 @@ body{background:radial-gradient(ellipse at 50% -24%,#1b080e 0,transparent 46%),v
 .sectiongrid .tile .big{color:#bd4b65}
 input,textarea{accent-color:#a92340}
 ::selection{background:#8c1732;color:#f2dce2}
+
+/* VRIEGST ultra-dim red mode */
+:root{
+ --bg:#010102;--panel:#050305;--panel2:#080407;--line:#1b080e;
+ --cyan:#641326;--blue:#5a1729;--green:#641629;--muted:#49323a;
+ --text:#89777d;--amber:#6e2638;
+}
+body{background:#010102;color:#89777d}
+.brand,.brand i{
+ -webkit-text-stroke:.8px #5b1024;
+ text-shadow:0 0 1px #3c0a18;
+}
+.brand{filter:none}
+.side{background:#030203;border-right-color:#1a070d}
+.nav button{color:#655159}
+.nav button.active,.nav button:hover{background:#090407;border-color:#35101c;color:#907780;box-shadow:none}
+.nav b{color:#5b172a}
+.top{background:#040204;border-bottom-color:#1b080e}
+.avatar{border-color:#35101c;color:#6a2639;background:#080407;box-shadow:none}
+.status,.positive,.gold{color:#713044}
+.btn{border-color:#35101c;background:#080407;color:#794052;box-shadow:none}
+.btn:hover{background:#10050a;box-shadow:none}
+.btn.ghost{border-color:#241019;background:#040204;color:#76515d}
+.panel,.stat{background:#060406;border-color:#1c0a11;box-shadow:none}
+.tile{background:#070407;border-color:#210c14}
+.map{background:#050306;border-color:#25101a}
+.gridlines{stroke:#29101a;opacity:.2}
+.land{fill:#10050a;stroke:#5b172b;stroke-opacity:.38}
+.land.alt{fill:#10060c;stroke:#50182c}
+.land.warm{fill:#110509;stroke:#5a2433}
+.mapregion{fill:#6d535b}
+.capital{fill:#6a2639;stroke:#89777d}
+.badge{border-color:#2a1019;color:#704052;background:#060306}
+.notice{background:#070407;border-color:#241019;color:#78616a}
+.table th{color:#6d505a;border-color:#241019}
+.table td,.item,.office-row,.party-row{border-color:#16090f}
+.party-bar{background:#13070d}
+.party-bar span,.election-track span{background:#561026}
+.election-track{background:#16070d}
+.dot{box-shadow:none}
+.news{border-left-color:#5a1429}
+.news time{color:#51333d}
+.sectiongrid .tile .big{color:#713044}
+input,textarea{accent-color:#5b1024}
+::selection{background:#3b0a19;color:#b6a5ab}
+#toast{background:#080407!important;border-color:#28101a!important;color:#81636d!important;box-shadow:none!important}
+
 </style></head><body><div class="shell"><aside class="side"><div class="brand">VRIEG<i>ST</i></div><div class="tag">GLOBAL STRATEGY NETWORK</div><nav class="nav" id="nav">
 <button class="active" data-page="overview"><b>◈</b> Command</button><button data-page="map"><b>◎</b> Global Map</button><button data-page="inventory"><b>▤</b> Inventory</button><button data-page="economy"><b>◫</b> Economy</button><button data-page="politics"><b>⌘</b> Politics</button><button data-page="strategy"><b>△</b> Strategy Room</button><button data-page="market"><b>⇄</b> Market</button><button data-page="gold"><b>◇</b> Gold Exchange</button><button data-page="orgs"><b>⬡</b> Organizations</button><button data-page="news"><b>≋</b> World News</button>
 </nav><div class="sidefoot">BUILD 0.1.0 · PREVIEW<br><span style="color:#4c7184">WORLD SIMULATION ONLINE</span></div></aside><main class="main"><header class="top"><div><div class="eyebrow">WORLD SERVER / 01</div><strong id="topTitle">COMMAND OVERVIEW</strong></div><div class="profile"><span class="status">● LIVE SIMULATION</span><span class="gold">◈ 1,250</span><div class="avatar">H</div></div></header><div class="content">
